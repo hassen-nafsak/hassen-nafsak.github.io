@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<title>حصّن نفسك</title>
+<meta name="claude:search" content="موقع تعليمي ضد رسايل النصب. تلزق رسالة فيقولك علامات النصب اللي فيها، أو تلعب وتختار نصب ولا حقيقية وتاخد درجة.">
+<style>
+/* الألوان */
+:root{--bg:#eef4f3;--card:#fff;--fg:#12302e;--soft:#55706d;--line:#cfdedc;--main:#0f6e66;--onmain:#fff;--bad:#b3261e;--mid:#8a5a00;--good:#1d6b35}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1b1a;--card:#162827;--fg:#e8f3f1;--soft:#9db8b4;--line:#2c4744;--main:#5cc9bd;--onmain:#06211e;--bad:#ff9088;--mid:#f0c05a;--good:#7fd69a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1b1a;--card:#162827;--fg:#e8f3f1;--soft:#9db8b4;--line:#2c4744;--main:#5cc9bd;--onmain:#06211e;--bad:#ff9088;--mid:#f0c05a;--good:#7fd69a;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:Cairo,Tahoma,sans-serif;font-size:16px;line-height:1.8}
+main{direction:rtl;max-width:520px;margin:0 auto;padding-block:20px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{margin:0;color:var(--main);font-size:32px}
+p{margin:6px 0}.soft{color:var(--soft);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:12px}
+.row{display:flex;gap:8px;margin-top:12px}.row button{flex:1}
+button{font:inherit;font-weight:700;padding:10px;border-radius:10px;border:2px solid var(--main);background:transparent;color:var(--main);cursor:pointer}
+button.on,button.solid{background:var(--main);color:var(--onmain)}
+textarea{box-sizing:border-box;width:100%;min-height:120px;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+.bad{color:var(--bad)}.mid{color:var(--mid)}.good{color:var(--good)}
+.verdict{font-size:24px;font-weight:700;text-align:center;border:3px solid currentColor;border-radius:12px;padding:10px;margin-top:12px}
+h3{margin:12px 0 0;font-size:17px}
+.msg{font-size:18px;background:var(--bg);border-radius:10px;padding:14px}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap">
+<main>
+  <h1>حصّن نفسك</h1>
+  <p class="soft">افحص رسالة وصلتك، أو اتدرب تكشف النصب بنفسك.</p>
+  <div class="row">
+    <button id="tabCheck" class="on">افحص رسالتك</button>
+    <button id="tabPlay">اتدرب</button>
+  </div>
+
+  <section id="check" class="card">
+    <label for="text">الزق الرسالة هنا</label>
+    <textarea id="text" placeholder="مثال: مبروك كسبت ٥٠ ألف جنيه، ابعت الكود اللي وصلك"></textarea>
+    <div class="row"><button id="go" class="solid">افحص</button></div>
+    <div id="result" aria-live="polite"></div>
+    <p class="soft">الفحص بيدور على علامات النصب ومش بيضمن ١٠٠٪. الرسالة مش بتتبعت لأي مكان.</p>
+  </section>
+
+  <section id="play" class="card" hidden>
+    <p class="soft" id="count"></p>
+    <p class="msg" id="q"></p>
+    <div class="row" id="answers">
+      <button id="yes">نصب</button>
+      <button id="no">حقيقية</button>
+    </div>
+    <div id="why" aria-live="polite"></div>
+    <div class="row"><button id="next" class="solid" hidden>التالي</button></div>
+  </section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+
+/* ===== الجزء الأول: الفحص ===== */
+
+// بنوحد شكل الحروف علشان "أ" و"ا" يبقوا زي بعض
+function clean(t){
+  return t.toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
+}
+
+// كل علامة: الكلمات اللي بندور عليها، والنقط، والسبب
+const rules = [
+  {find:/(ابعت|ارسل|قول|ادخل|اكتب|هات|محتاج)[^.!؟\n]{0,30}(كود|الرمز|رمز)|كلمه السر|الرقم السري|باسورد|otp/, points:40, why:'بتطلب كود أو باسورد', todo:'متبعتش أي كود أو باسورد لأي حد.'},
+  {find:/https?:|www\.|bit\.ly|\.(com|net|xyz|link)\b/, points:30, why:'فيها لينك', todo:'متفتحش اللينك.'},
+  {find:/حول|تحويل|رسوم|مصاريف|فودافون كاش|انستا ?باي|ابعت[^.\n]{0,15}جنيه/, points:30, why:'بتطلب فلوس أو تحويل', todo:'متحولش أي فلوس.'},
+  {find:/مبروك|كسبت|ربحت|جايزه|جائزه/, points:20, why:'جايزة أو مكسب مفاجئ', todo:'متدفعش حاجة ومتديش بياناتك علشان جايزة.'},
+  {find:/خلال (ساعه|24)|حالا|فورا|بسرعه|هيتقفل|هيتوقف|سيتم ايقاف|اخر فرصه/, points:20, why:'استعجال أو تخويف', todo:'متستعجلش، خد وقتك واتأكد.'},
+  {find:/غيرت (رقمي|الرقم|نمرتي)|رقمي الجديد|ده رقمي/, points:30, why:'حد بيقول إنه غير رقمه', todo:'كلم الشخص على رقمه القديم قبل ما ترد.'},
+  {find:/سلفني|تسلفني|سلف|حولي?لي|ابعتلي فلوس/, points:30, why:'حد بيطلب منك سلف', todo:'اسمع صوته واتأكد إنه هو قبل ما تبعت.'},
+  {find:/متقولش لحد|خلي الموضوع بينا|سر بينا/, points:20, why:'بيطلب منك تخبي الموضوع', todo:'احكي لحد من أهلك قبل ما تعمل حاجة.'}
+];
+
+function analyze(message){
+  // نشيل جمل التحذير زي "متبعتش الكود لحد" علشان متتحسبش نصب
+  const t = clean(message).replace(/(متبعتش|متديش|متقولش|لا تشارك|لا ترسل|لا تعط)[^.!؟\n]*/g,'');
+  const found = rules.filter(r => r.find.test(t));
+  const score = found.reduce((sum,r) => sum + r.points, 0);
+  return {score, reasons: found.map(r => r.why), todos: found.map(r => r.todo)};
+}
+
+function line(parent, tag, text, cls){
+  const el = document.createElement(tag);
+  el.textContent = text;
+  if (cls) el.className = cls;
+  parent.appendChild(el);
+}
+
+$('go').onclick = () => {
+  const box = $('result');
+  box.textContent = '';
+  if (!$('text').value.trim()) { line(box,'p','اكتب أو الزق رسالة الأول','bad'); return; }
+  const r = analyze($('text').value);
+  const [title, cls] = r.score >= 50 ? ['🔴 خطر', 'bad']
+    : r.score >= 20 ? ['🟡 خلي بالك', 'mid']
+    : ['⚪ ملقيناش علامات واضحة', 'soft'];
+  line(box,'div', title, 'verdict ' + cls);
+  if (r.reasons.length) {
+    line(box,'h3','ليه؟');
+    r.reasons.forEach(x => line(box,'p','• ' + x));
+    line(box,'h3','تعمل إيه؟');
+    r.todos.forEach(x => line(box,'p','• ' + x));
+  } else {
+    line(box,'p','ده مش معناه إنها آمنة. لو شاكك، اتأكد من صاحب الرسالة.');
+  }
+};
+$('text').oninput = () => $('result').textContent = '';
+
+/* ===== الجزء التاني: اللعبة ===== */
+
+// [الرسالة، هل هي نصب؟، السبب]
+const questions = [
+  ['مبروك! كسبت موبايل جديد، ابعت ١٠٠ جنيه مصاريف الشحن.', true, 'الجايزة الحقيقية مش بتطلب منك فلوس.'],
+  ['وإنت راجع هات عيش معاك.', false, 'طلب عادي من البيت. اتأكد بس إن الرقم رقم أهلك.'],
+  ['حسابك هيتقفل خلال ساعة! ابعت الكود اللي وصلك حالًا.', true, 'استعجال وتخويف وطلب كود.'],
+  ['حصة المعمل بكرة اتأجلت للساعة ١١.', false, 'معلومة بس، من غير أي طلب.'],
+  ['أنا غلطت وحولتلك ٥٠٠ جنيه، رجعهم على الرقم ده بسرعة.', true, 'اتأكد من رصيدك الأول، رسالة التحويل ممكن تكون مزيفة.'],
+  ['كود التأكيد بتاعك ٤٨٢١. متقولوش لأي حد.', false, 'رسالة كود عادية لو إنت اللي طلبته. المهم متديهوش لحد.'],
+  ['فرصة شغل من البيت بمرتب ١٥ ألف، ادفع ٢٠٠ جنيه للتسجيل.', true, 'الشغل الحقيقي مش بيطلب منك تدفع علشان تشتغل.'],
+  ['فاكر الملزمة؟ هاتها معاك يوم الأحد.', false, 'كلام عادي بين زمايل.'],
+  ['ادخل على bit.ly/gift-eg وسجل بياناتك علشان تاخد منحة.', true, 'لينك مختصر وطلب بيانات علشان منحة.'],
+  ['ميعادك في العيادة يوم الاتنين الساعة ٥.', false, 'تذكير من غير لينك ولا فلوس ولا كود.']
+];
+let i = 0, score = 0;
+
+function show(){
+  $('count').textContent = 'رسالة ' + (i+1) + ' من ' + questions.length;
+  $('q').textContent = questions[i][0];
+  $('why').textContent = '';
+  $('answers').hidden = false;
+  $('next').hidden = true;
+}
+function answer(isScam){
+  const right = isScam === questions[i][1];
+  if (right) score++;
+  $('why').textContent = '';
+  line($('why'),'p', right ? 'صح!' : 'غلط', right ? 'good' : 'bad');
+  line($('why'),'p', questions[i][2]);
+  $('answers').hidden = true;
+  $('next').textContent = i === questions.length-1 ? 'شوف النتيجة' : 'التالي';
+  $('next').hidden = false;
+}
+$('yes').onclick = () => answer(true);
+$('no').onclick = () => answer(false);
+$('next').onclick = () => {
+  if (i >= questions.length) { i = 0; score = 0; show(); return; }
+  i++;
+  if (i < questions.length) { show(); return; }
+  $('count').textContent = 'النتيجة';
+  $('q').textContent = 'جبت ' + score + ' من ' + questions.length;
+  $('why').textContent = 'متبعتش كود ولا فلوس قبل ما تتأكد.';
+  $('next').textContent = 'العب تاني';
+};
+
+/* ===== التبديل بين الجزئين ===== */
+function tab(playing){
+  $('check').hidden = playing; $('play').hidden = !playing;
+  $('tabPlay').classList.toggle('on', playing);
+  $('tabCheck').classList.toggle('on', !playing);
+}
+$('tabCheck').onclick = () => tab(false);
+$('tabPlay').onclick = () => tab(true);
+show();
+</script>
+</html>
