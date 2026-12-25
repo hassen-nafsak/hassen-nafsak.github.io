@@ -4,59 +4,149 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>body{margin:0}[hidden]{display:none!important}</style>
 <title>حصّن نفسك</title>
-<meta name="claude:search" content="موقع تعليمي ضد رسايل النصب. تلزق رسالة فيقولك علامات النصب اللي فيها، أو تلعب وتختار نصب ولا حقيقية وتاخد درجة.">
+<meta name="claude:search" content="موقع تعليمي ضد رسايل النصب. تلزق رسالة فيقولك علامات النصب اللي فيها، أو تتدرب في جولات من عشر رسايل وتختار نصب ولا حقيقية. فيه أنيميشن ونتيجة ونصايح.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;700&display=swap">
 <style>
-/* الألوان */
-:root{--bg:#eef4f3;--card:#fff;--fg:#12302e;--soft:#55706d;--line:#cfdedc;--main:#0f6e66;--onmain:#fff;--bad:#b3261e;--mid:#8a5a00;--good:#1d6b35}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1b1a;--card:#162827;--fg:#e8f3f1;--soft:#9db8b4;--line:#2c4744;--main:#5cc9bd;--onmain:#06211e;--bad:#ff9088;--mid:#f0c05a;--good:#7fd69a;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0e1b1a;--card:#162827;--fg:#e8f3f1;--soft:#9db8b4;--line:#2c4744;--main:#5cc9bd;--onmain:#06211e;--bad:#ff9088;--mid:#f0c05a;--good:#7fd69a;color-scheme:dark}
-body{background:var(--bg);color:var(--fg);font-family:Cairo,Tahoma,sans-serif;font-size:16px;line-height:1.8}
-main{direction:rtl;max-width:520px;margin:0 auto;padding-block:20px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-h1{margin:0;color:var(--main);font-size:32px}
-p{margin:6px 0}.soft{color:var(--soft);font-size:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:12px}
-.row{display:flex;gap:8px;margin-top:12px}.row button{flex:1}
-button{font:inherit;font-weight:700;padding:10px;border-radius:10px;border:2px solid var(--main);background:transparent;color:var(--main);cursor:pointer}
-button.on,button.solid{background:var(--main);color:var(--onmain)}
-textarea{box-sizing:border-box;width:100%;min-height:120px;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
-.bad{color:var(--bad)}.mid{color:var(--mid)}.good{color:var(--good)}
-.verdict{font-size:24px;font-weight:700;text-align:center;border:3px solid currentColor;border-radius:12px;padding:10px;margin-top:12px}
-h3{margin:12px 0 0;font-size:17px}
-.msg{font-size:18px;background:var(--bg);border-radius:10px;padding:14px}
+:root{--bg:#f7f4ee;--card:#fffdf9;--fg:#1f2d29;--soft:#5f6b66;--line:#e5ded0;--main:#134e43;--deep:#0c362e;--gold:#b08d49;--light:#e9d8ad;--bad:#9e2b35;--mid:#8a5f10;--good:#1f6b4a;color-scheme:light}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:Cairo,Tahoma,sans-serif;font-size:16px;line-height:1.9;overflow-x:hidden}
+.site{direction:rtl}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+h1,h2{font-family:Amiri,Cairo,serif;line-height:1.5;margin:0}
+h2{font-size:30px;color:var(--main);text-align:center}
+p{margin:6px 0}
+.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--main),var(--deep));color:#fffdf9;text-align:center;border-radius:0 0 36px 36px;margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 36px);padding-bottom:40px}
+.hero h1{font-size:52px}
+.hero p{color:var(--light)}
+.orb{position:absolute;border:1px solid rgba(233,216,173,.3);border-radius:50%;animation:drift 9s ease-in-out infinite alternate}
+.orb.a{width:220px;height:220px;top:-70px;right:-60px}.orb.b{width:130px;height:130px;bottom:-30px;left:-20px;animation-delay:-4s}.orb.c{width:46px;height:46px;top:90px;left:14%;animation-delay:-2s;background:rgba(233,216,173,.08)}
+.art{width:min(300px,90%);height:auto}
+.float{animation:float 3.5s ease-in-out infinite alternate}
+.float.two{animation-delay:-1.7s}
+.draw{stroke-dasharray:60;animation:draw 1.2s .5s both}
+.btn{font:inherit;font-weight:700;padding:11px 22px;border-radius:999px;border:1.5px solid var(--main);background:transparent;color:var(--main);cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(19,78,67,.18)}
+.btn:active{transform:scale(.96)}
+.btn.solid{background:var(--main);color:#fffdf9}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#171204}
+.btn:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+section{margin-top:44px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:18px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;text-align:center;transition:transform .25s}
+.step:hover{transform:translateY(-6px)}
+.step svg{width:48px;height:48px;fill:none;stroke:var(--main);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.step b{display:block;color:var(--main)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;margin-top:18px;box-shadow:0 16px 40px rgba(19,78,67,.08)}
+textarea{box-sizing:border-box;width:100%;min-height:130px;font:inherit;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+.verdict{font-size:25px;font-weight:700;text-align:center;border:2px solid currentColor;border-radius:14px;padding:12px;margin-top:18px}
+.meter{height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:10px}
+.meter i{display:block;height:100%;width:0;background:currentColor;transition:width .9s ease}
+.bad{color:var(--bad)}.mid{color:var(--mid)}.good{color:var(--good)}.soft{color:var(--soft);font-size:14px}
+h3{margin:14px 0 0;font-size:17px;color:var(--main)}
+.pop{animation:pop .45s cubic-bezier(.2,1.5,.4,1) both}
+.shake{animation:shake .45s}
+.slide{animation:slide .4s ease both}
+.hud{display:flex;justify-content:space-between;gap:8px;font-weight:700;color:var(--main);flex-wrap:wrap}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-top:8px}
+.dots i{height:7px;border-radius:9px;background:var(--line);transition:background .3s}
+.dots i.now{background:var(--gold)}.dots i.ok{background:var(--good)}.dots i.no{background:var(--bad)}
+.tag{display:inline-block;font-size:13px;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:0 12px;margin-top:16px}
+.msg{font-size:19px;background:var(--bg);border:1px solid var(--line);border-radius:20px 4px 20px 20px;padding:20px;margin-top:8px;min-height:74px}
+.center{text-align:center}
+.ring{width:170px;height:170px;margin:6px auto;display:block}
+.ring circle{fill:none;stroke-width:12}
+#arc{stroke:var(--gold);stroke-linecap:round;stroke-dasharray:440;stroke-dashoffset:440;transition:stroke-dashoffset 1.4s ease}
+.ring text{font:700 34px Cairo,sans-serif;fill:var(--main);direction:ltr}
+.stars{display:flex;justify-content:center;gap:8px;font-size:38px;color:var(--line)}
+.stars .lit{color:var(--gold);animation:pop .5s both}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--main)}
+footer{text-align:center;color:var(--soft);font-size:14px;margin-top:40px;padding-block:24px;border-top:1px solid var(--line)}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
+@keyframes drift{to{transform:translate(18px,22px)}}
+@keyframes float{to{transform:translateY(-9px)}}
+@keyframes draw{from{stroke-dashoffset:60}to{stroke-dashoffset:0}}
+@keyframes pop{from{transform:scale(.7);opacity:.3}to{transform:scale(1);opacity:1}}
+@keyframes shake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+@keyframes slide{from{transform:translateX(-30px);opacity:.3}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap">
-<main>
-  <h1>حصّن نفسك</h1>
-  <p class="soft">افحص رسالة وصلتك، أو اتدرب تكشف النصب بنفسك.</p>
-  <div class="row">
-    <button id="tabCheck" class="on">افحص رسالتك</button>
-    <button id="tabPlay">اتدرب</button>
+<div class="site">
+<header class="hero">
+  <span class="orb a"></span><span class="orb b"></span><span class="orb c"></span>
+  <div class="wrap">
+    <svg class="art" viewBox="0 0 300 180" aria-hidden="true">
+      <g class="float"><rect x="14" y="30" width="82" height="50" rx="12" fill="#fffdf9"/><path d="M28 46h54M28 60h34" stroke="#9e2b35" stroke-width="5" stroke-linecap="round"/></g>
+      <g class="float two"><rect x="204" y="96" width="82" height="50" rx="12" fill="#e9d8ad"/><path d="M218 112h54M218 126h34" stroke="#134e43" stroke-width="5" stroke-linecap="round"/></g>
+      <path d="M150 18 206 40v46c0 38-24 62-56 76-32-14-56-38-56-76V40z" fill="#0c362e" stroke="#e9d8ad" stroke-width="4"/>
+      <path class="draw" d="m126 88 17 17 32-36" fill="none" stroke="#fffdf9" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <h1>حصّن نفسك</h1>
+    <p>اتأكد قبل ما تندم</p>
+    <div class="row"><a class="btn gold" href="#check" style="text-decoration:none">افحص رسالتك</a><a class="btn gold" href="#play" style="text-decoration:none">ابدأ التدريب</a></div>
   </div>
-
-  <section id="check" class="card">
-    <label for="text">الزق الرسالة هنا</label>
-    <textarea id="text" placeholder="مثال: مبروك كسبت ٥٠ ألف جنيه، ابعت الكود اللي وصلك"></textarea>
-    <div class="row"><button id="go" class="solid">افحص</button></div>
-    <div id="result" aria-live="polite"></div>
-    <p class="soft">الفحص بيدور على علامات النصب ومش بيضمن ١٠٠٪. الرسالة مش بتتبعت لأي مكان.</p>
+</header>
+<main class="wrap">
+  <section>
+    <h2>إزاي تحمي نفسك؟</h2>
+    <div class="steps">
+      <div class="step"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="21" cy="21" r="13"/><path d="m31 31 10 10"/></svg><b>افحص</b>الزق الرسالة واعرف علامات النصب اللي فيها</div>
+      <div class="step"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="9"/><circle cx="24" cy="24" r="1"/></svg><b>اتدرب</b>كل جولة ١٠ رسايل جديدة من مواقف مختلفة</div>
+      <div class="step"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 40 11v13c0 10-7 16-16 19-9-3-16-9-16-19V11z"/><path d="m17 24 5 5 10-11"/></svg><b>احمي غيرك</b>ابعت الموقع لأهلك وصحابك</div>
+    </div>
   </section>
 
-  <section id="play" class="card" hidden>
-    <p class="soft" id="count"></p>
-    <p class="msg" id="q"></p>
-    <div class="row" id="answers">
-      <button id="yes">نصب</button>
-      <button id="no">حقيقية</button>
+  <section id="check">
+    <h2>افحص رسالتك</h2>
+    <div class="card">
+      <label for="text">الزق الرسالة هنا</label>
+      <textarea id="text" placeholder="مثال: مبروك كسبت ٥٠ ألف جنيه، ابعت الكود اللي وصلك"></textarea>
+      <div class="row"><button class="btn solid" id="go">افحص</button></div>
+      <div id="result" aria-live="polite"></div>
+      <p class="soft">الفحص بيدور على علامات النصب ومش بيضمن ١٠٠٪. الرسالة مش بتتبعت لأي مكان.</p>
     </div>
-    <div id="why" aria-live="polite"></div>
-    <div class="row"><button id="next" class="solid" hidden>التالي</button></div>
+  </section>
+
+  <section id="play">
+    <h2>اتدرب</h2>
+    <div class="card" id="game">
+      <div class="center" id="start">
+        <p>١٠ رسايل، وكل مرة هتلاقي رسايل مختلفة. جاهز؟</p>
+        <button class="btn solid" id="begin">يلا نبدأ</button>
+      </div>
+      <div id="round" hidden>
+        <div class="hud"><span id="count"></span><span id="streak"></span><span id="pts"></span></div>
+        <div class="dots" id="dots"></div>
+        <span class="tag" id="cat"></span>
+        <p class="msg" id="q"></p>
+        <div class="row" id="answers"><button class="btn bad" id="yes">⚠ نصب</button><button class="btn good" id="no">✓ حقيقية</button></div>
+        <div class="center" id="why" aria-live="polite"></div>
+        <div class="row"><button class="btn solid" id="next" hidden></button></div>
+      </div>
+      <div class="center" id="end" hidden>
+        <svg class="ring" viewBox="0 0 170 170" role="img" aria-labelledby="final"><circle cx="85" cy="85" r="70" stroke="#e5ded0"/><circle id="arc" cx="85" cy="85" r="70" transform="rotate(-90 85 85)"/><text id="final" x="85" y="97" text-anchor="middle"></text></svg>
+        <div class="stars" id="stars" aria-hidden="true"><span>★</span><span>★</span><span>★</span></div>
+        <h3 id="title"></h3><p id="advice"></p><p class="soft" id="best"></p>
+        <button class="btn solid" id="again">جولة جديدة</button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>قواعد ذهبية</h2>
+    <details><summary>الكود والباسورد</summary>متبعتهمش لأي حد، حتى لو قال إنه من البنك أو شركة المحمول.</details>
+    <details><summary>اللينكات</summary>متفتحش لينك مش متأكد منه. ادخل على الموقع الرسمي بنفسك.</details>
+    <details><summary>الفلوس</summary>متدفعش علشان تاخد جايزة أو شغل أو قرض.</details>
+    <details><summary>لو اتنصب عليك</summary>قول لحد كبير تثق فيه فورًا، وكلم البنك أو شركة المحفظة على رقمها الرسمي، واحتفظ بالرسايل.</details>
   </section>
 </main>
+<footer class="wrap">حصّن نفسك</footer>
+</div>
+<canvas id="fx" aria-hidden="true"></canvas>
 <script>
 const $ = id => document.getElementById(id);
-
-/* ===== الجزء الأول: الفحص ===== */
-
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // بنوحد شكل الحروف علشان "أ" و"ا" يبقوا زي بعض
 function clean(t){
   return t.toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
@@ -82,87 +172,214 @@ function analyze(message){
   return {score, reasons: found.map(r => r.why), todos: found.map(r => r.todo)};
 }
 
-function line(parent, tag, text, cls){
-  const el = document.createElement(tag);
-  el.textContent = text;
-  if (cls) el.className = cls;
-  parent.appendChild(el);
-}
 
+function add(parent, tag, text, cls){
+  const el = document.createElement(tag);
+  el.textContent = text; if (cls) el.className = cls;
+  parent.appendChild(el); return el;
+}
+function replay(el, cls){ el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+
+/* ===== الفحص ===== */
 $('go').onclick = () => {
-  const box = $('result');
-  box.textContent = '';
-  if (!$('text').value.trim()) { line(box,'p','اكتب أو الزق رسالة الأول','bad'); return; }
+  const box = $('result'); box.textContent = '';
+  if (!$('text').value.trim()) { add(box,'p','اكتب أو الزق رسالة الأول','bad'); replay($('text'),'shake'); return; }
   const r = analyze($('text').value);
-  const [title, cls] = r.score >= 50 ? ['🔴 خطر', 'bad']
-    : r.score >= 20 ? ['🟡 خلي بالك', 'mid']
-    : ['⚪ ملقيناش علامات واضحة', 'soft'];
-  line(box,'div', title, 'verdict ' + cls);
+  const [title, cls] = r.score >= 50 ? ['🔴 خطر','bad'] : r.score >= 20 ? ['🟡 خلي بالك','mid'] : ['⚪ ملقيناش علامات واضحة','soft'];
+  const wrap = add(box,'div','',cls);
+  add(wrap,'div',title,'verdict pop');
+  const bar = add(add(wrap,'div','','meter'),'i','');
+  setTimeout(() => bar.style.width = Math.min(100, r.score) + '%', 60);
   if (r.reasons.length) {
-    line(box,'h3','ليه؟');
-    r.reasons.forEach(x => line(box,'p','• ' + x));
-    line(box,'h3','تعمل إيه؟');
-    r.todos.forEach(x => line(box,'p','• ' + x));
-  } else {
-    line(box,'p','ده مش معناه إنها آمنة. لو شاكك، اتأكد من صاحب الرسالة.');
-  }
+    add(box,'h3','ليه؟'); r.reasons.forEach(x => add(box,'p','• ' + x,'slide'));
+    add(box,'h3','تعمل إيه؟'); r.todos.forEach(x => add(box,'p','• ' + x,'slide'));
+  } else add(box,'p','ده مش معناه إنها آمنة. لو شاكك، اتأكد من صاحب الرسالة.');
 };
 $('text').oninput = () => $('result').textContent = '';
 
-/* ===== الجزء التاني: اللعبة ===== */
-
-// [الرسالة، هل هي نصب؟، السبب]
-const questions = [
-  ['مبروك! كسبت موبايل جديد، ابعت ١٠٠ جنيه مصاريف الشحن.', true, 'الجايزة الحقيقية مش بتطلب منك فلوس.'],
-  ['وإنت راجع هات عيش معاك.', false, 'طلب عادي من البيت. اتأكد بس إن الرقم رقم أهلك.'],
-  ['حسابك هيتقفل خلال ساعة! ابعت الكود اللي وصلك حالًا.', true, 'استعجال وتخويف وطلب كود.'],
-  ['حصة المعمل بكرة اتأجلت للساعة ١١.', false, 'معلومة بس، من غير أي طلب.'],
-  ['أنا غلطت وحولتلك ٥٠٠ جنيه، رجعهم على الرقم ده بسرعة.', true, 'اتأكد من رصيدك الأول، رسالة التحويل ممكن تكون مزيفة.'],
-  ['كود التأكيد بتاعك ٤٨٢١. متقولوش لأي حد.', false, 'رسالة كود عادية لو إنت اللي طلبته. المهم متديهوش لحد.'],
-  ['فرصة شغل من البيت بمرتب ١٥ ألف، ادفع ٢٠٠ جنيه للتسجيل.', true, 'الشغل الحقيقي مش بيطلب منك تدفع علشان تشتغل.'],
-  ['فاكر الملزمة؟ هاتها معاك يوم الأحد.', false, 'كلام عادي بين زمايل.'],
-  ['ادخل على bit.ly/gift-eg وسجل بياناتك علشان تاخد منحة.', true, 'لينك مختصر وطلب بيانات علشان منحة.'],
-  ['ميعادك في العيادة يوم الاتنين الساعة ٥.', false, 'تذكير من غير لينك ولا فلوس ولا كود.']
+/* ===== بنك الرسايل: [النوع، الرسالة، السبب] ===== */
+const scams = [
+["جوايز", "مبروك! رقمك كسب ١٠٠ ألف جنيه، ابعت ٢٠٠ جنيه رسوم استلام.", "مفيش جايزة بتدفع علشانها."],
+["جوايز", "كسبت عمرة هدية! ابعت صورة بطاقتك حالًا علشان نحجزلك.", "طلب صورة البطاقة واستعجال."],
+["جوايز", "أنت الفايز رقم ٧ في سحب رمضان، اضغط prize-eg.xyz", "لينك غريب وسحب مشتركتش فيه."],
+["جوايز", "هدية من شركة المحمول: ٥٠ جيجا مجانًا، ابعت الكود اللي هيوصلك.", "الكود ممكن يديله حسابك."],
+["بنك", "عزيزي العميل، تم إيقاف بطاقتك. ابعت الرقم السري لإعادة تفعيلها.", "البنك مش بيطلب الرقم السري."],
+["بنك", "حسابك البنكي هيتجمد خلال ساعة، حدث بياناتك من bank-update.net", "تخويف ولينك مش رسمي."],
+["بنك", "معاك خدمة عملاء البنك، محتاجين الثلاث أرقام اللي ورا الكارت.", "الأرقام دي سرية ومحدش بيطلبها."],
+["محفظة", "حولتلك ١٠٠٠ جنيه بالغلط، رجعهم بسرعة لو سمحت.", "راجع رصيدك الأول، الرسالة ممكن تكون مزيفة."],
+["محفظة", "محفظتك هتتقفل النهارده، ابعت الباسورد للدعم.", "الدعم مش بيطلب الباسورد."],
+["محفظة", "علشان تستلم التحويل اكتب الرقم السري على الرابط ده bit.ly/pay-now", "الاستلام مش محتاج رقم سري."],
+["شغل", "شغل من البيت ٥٠٠ جنيه في اليوم، ادفع ١٥٠ للتسجيل.", "الشغل الحقيقي مش بيطلب فلوس."],
+["شغل", "مطلوب طلبة يعملوا لايكات بمرتب ٩ آلاف، حول تأمين ٣٠٠ الأول.", "مرتب كبير وفلوس مقدمًا."],
+["شغل", "اتقبلت في وظيفة من غير مقابلة، ابعت صورة البطاقة ومصاريف الملف.", "قبول من غير مقابلة وطلب فلوس."],
+["منحة", "منحة مجانية لطلبة الفني! آخر فرصة، سجل بباسورد إيميلك.", "مفيش منحة بتطلب باسورد."],
+["منحة", "فوزت بمنحة لابتوب، ادفع ٢٥٠ جنيه شحن خلال ٢٤ ساعة.", "دفع واستعجال."],
+["صحاب", "أنا غيرت رقمي، ممكن تسلفني ٥٠٠ ومتقولش لحد؟", "رقم جديد وسلف وسرية."],
+["صحاب", "الحقني أنا في مشكلة، حول ٢٠٠٠ على الرقم ده ومتتصلش.", "بيمنعك تتأكد بالمكالمة."],
+["صحاب", "صوتلي في المسابقة من اللينك ده وسجل دخول بحسابك.", "ممكن يسرق حسابك."],
+["صحاب", "بص دي صورتك؟ 😱 photo-view.xyz", "فضول ولينك مجهول."],
+["ألعاب", "شحن مجاني للعبة! اكتب الإيميل والباسورد وهيوصلك.", "ده لسرقة حسابك."],
+["ألعاب", "أنا أدمن اللعبة، ابعت كود التأكيد وإلا حسابك هيتحظر.", "الأدمن مش محتاج الكود بتاعك."],
+["تسوق", "شحنتك متوقفة، ادفع ٣٥ جنيه من post-pay.net", "لينك غير رسمي ومبلغ صغير يشجعك تدفع."],
+["تسوق", "آيفون بـ ١٥٠٠ جنيه بس! حول العربون دلوقتي قبل ما يخلص.", "سعر مش منطقي وعربون بسرعة."],
+["تسوق", "لاسترجاع فلوس الأوردر ابعتلنا رقم الكارت كامل وتاريخه.", "بيانات الكارت سرية."],
+["خدمات", "عليك غرامة متأخرة، ادفع فورًا من الرابط أو هيتعمل محضر.", "تخويف ولينك مجهول."],
+["خدمات", "دعم حكومي ١٥٠٠ جنيه، سجل برقمك القومي والكود.", "طلب بيانات وكود."],
+["استثمار", "حط ٥٠٠ جنيه وهتاخد ٥٠٠٠ بعد أسبوع، مضمون.", "مفيش ربح مضمون بالشكل ده."],
+["استثمار", "انضم لجروب العملات، ادفع اشتراك وهنضاعف فلوسك.", "وعود كبيرة وفلوس مقدمًا."],
+["سوشيال", "حسابك خالف القوانين، أكد الباسورد من meta-help.xyz خلال ساعة.", "لينك مزيف واستعجال."],
+["سوشيال", "عايز العلامة الزرقا ببلاش؟ ابعت كود الدخول.", "كود الدخول مفتاح حسابك."],
+["جوايز", "برقمك كسبت تلاجة! ابعت مصاريف النقل الأول.", "الجايزة مش بتطلب مصاريف."],
+["جوايز", "اضغط وادّي عجلة الحظ، جايزتك مستنياك spin-win.xyz", "لينك مجهول ووعد بجايزة."],
+["بنك", "في عملية شراء بـ ٥٠٠٠ جنيه، لإلغائها ابعت الكود حالًا.", "بيخوفك علشان تديله الكود."],
+["بنك", "قرض فوري من غير ضمانات، حول ٤٠٠ مصاريف إدارية.", "دفع قبل القرض علامة نصب."],
+["محفظة", "أنا من خدمة العملاء، اقرالي الكود علشان نحميك.", "خدمة العملاء مش بتطلب الكود."],
+["محفظة", "كاش باك ٣٠٠ جنيه! أكد برقمك السري من cash-back.net", "الرقم السري مش بيتكتب في لينك."],
+["شغل", "اكسب من تقييم الفيديوهات، اشحن ٢٠٠ علشان تسحب أرباحك.", "تدفع علشان تقبض."],
+["منحة", "كورس برمجة بشهادة دولية، مكانك هيضيع! حول دلوقتي.", "استعجال وتحويل من غير تفاصيل."],
+["صحاب", "أنا المدرس بتاعك، محتاج كارت شحن ١٠٠ ضروري.", "انتحال شخصية وطلب مستعجل."],
+["صحاب", "حمل التطبيق ده وابعتلي الأرقام اللي هتظهر.", "ممكن يتحكم في موبايلك."],
+["ألعاب", "جواهر ببلاش! ادخل gems-free.xyz بحسابك.", "لينك لسرقة الحساب."],
+["ألعاب", "هبيعلك حساب مستوى ١٠٠، حول الأول وهبعتلك البيانات.", "دفع من غير أي ضمان."],
+["تسوق", "المندوب: ابعت الكود اللي وصلك علشان ألغي الأوردر اللي مطلبتوش.", "الكود ده غالبًا لسرقة حسابك."],
+["تسوق", "تصفية محل، كل حاجة بـ ٩٩، ادفع مقدم على المحفظة.", "عرض مش منطقي ودفع مقدم."],
+["خدمات", "خطك هيتفصل، كلمنا وابعت الرقم القومي والكود.", "تخويف وطلب بيانات."],
+["خدمات", "تحديث بطاقة التموين من الرابط ده tamween-up.net", "لينك غير رسمي."],
+["استثمار", "عمي كسب ملايين من التطبيق ده، اشترك بـ ١٠٠٠.", "قصة مغرية من غير دليل."],
+["سوشيال", "حد رفع فيديو ليك! سجل دخول علشان تشوفه.", "بيلعب على خوفك علشان ياخد حسابك."],
+["سوشيال", "كسبت ١٠ آلاف متابع، اكتب باسوردك هنا.", "الباسورد متكتبوش لحد."],
+["صحة", "تأمين صحي ببلاش للطلبة، ادفع ٥٠ رسوم كارنيه فورًا.", "دفع واستعجال من جهة مجهولة."]
 ];
-let i = 0, score = 0;
+const safe = [
+["أهل", "وإنت راجع هات عيش معاك.", "طلب عادي من البيت."],
+["أهل", "أنا وصلت البيت، متقلقش.", "طمأنة من غير أي طلب."],
+["أهل", "ماتنساش دوا جدتك الساعة ٩.", "تذكير عادي."],
+["أهل", "هنتغدى عند خالك يوم الجمعة.", "معلومة بس."],
+["مدرسة", "حصة المعمل بكرة اتأجلت للساعة ١١.", "إعلان من غير طلب فلوس أو بيانات."],
+["مدرسة", "آخر ميعاد لتسليم المشروع يوم الخميس.", "ميعاد تسليم عادي."],
+["مدرسة", "هاتوا اللابتوب معاكم حصة البرمجة.", "طلب طبيعي."],
+["مدرسة", "نتيجة الاختبار اتعلقت على لوحة المدرسة.", "مفيهاش لينك ولا طلب."],
+["صحاب", "فاكر الملزمة؟ هاتها يوم الأحد.", "كلام بين زمايل."],
+["صحاب", "كل سنة وإنت طيب، عقبال مليون سنة 🎂", "تهنئة من غير طلب."],
+["صحاب", "هنراجع سوا بعد المدرسة؟", "دعوة عادية."],
+["صحاب", "أنا هتأخر عشر دقايق، استناني.", "رسالة يومية."],
+["بنك", "تم خصم ٢٠٠ جنيه من حسابك. لو مش إنت كلم الرقم اللي ورا الكارت.", "بيوجهك لرقم معروف ومش بيطلب بيانات."],
+["بنك", "كود التأكيد ٤٨٢١. متقولوش لأي حد.", "لو إنت اللي طلبته فهو عادي، المهم متديهوش لحد."],
+["بنك", "البنك مش هيطلب منك الرقم السري أبدًا.", "رسالة توعية."],
+["محفظة", "استلمت ١٠٠ جنيه من ماما. راجع رصيدك من التطبيق.", "بيقولك راجع التطبيق ومفيش طلب."],
+["محفظة", "عملية الشحن تمت بنجاح.", "إشعار عادي."],
+["تسوق", "طلبك خرج مع المندوب ومتوقع يوصل النهارده.", "تحديث من غير لينك ولا دفع زيادة."],
+["تسوق", "الأوردر جاهز للاستلام من الفرع.", "إشعار بسيط."],
+["صحة", "ميعادك في العيادة يوم الاتنين الساعة ٥.", "تذكير من غير طلب."],
+["صحة", "نتيجة التحليل جاهزة، استلمها من المعمل بالإيصال.", "استلام بنفسك من المكان."],
+["خدمات", "المية هتقطع من ١٠ لـ ٢ علشان الصيانة.", "معلومة بس."],
+["خدمات", "باقة النت فاضل فيها ١٠٪.", "إشعار استهلاك."],
+["خدمات", "تم تجديد باقتك الشهرية بنجاح.", "تأكيد من غير طلب."],
+["مواصلات", "السواق وصل ومستنيك قدام البيت.", "لو إنت طالب العربية فهي طبيعية."],
+["مواصلات", "أتوبيس المدرسة هيتحرك ٧ إلا ربع بكرة.", "تغيير ميعاد."],
+["أنشطة", "تمرين الكورة النهارده الساعة ٦ في النادي.", "ميعاد عادي."],
+["أنشطة", "المكتبة فاتحة السبت لحد الساعة ٣.", "معلومة."],
+["شغل", "مقابلة التدريب يوم الثلاثاء في مقر الشركة، هات الـ CV.", "مقابلة في مكان معروف من غير فلوس. اتأكد إنك قدمت فعلًا."],
+["سوشيال", "في حد جديد بعتلك طلب متابعة.", "إشعار عادي، وإنت تقرر تقبل ولا لأ."],
+["أهل", "خد المفتاح من الجيران وإنت طالع.", "طلب عادي."],
+["أهل", "كلمني لما تخلص الدرس.", "طلب مكالمة بس."],
+["أهل", "هات معاك لبن وزبادي.", "طلبات البيت."],
+["مدرسة", "بكرة الزي الرسمي علشان زيارة المصنع.", "تعليمات عادية."],
+["مدرسة", "اجتماع أولياء الأمور يوم السبت الساعة ١٠.", "ميعاد معلن."],
+["مدرسة", "ماتنساش نضارة الأمان في الورشة.", "تذكير للسلامة."],
+["صحاب", "خلصت الكود؟ عندي غلطة ومش لاقيها.", "زميل بيطلب مساعدة."],
+["صحاب", "هنتقابل عند باب المدرسة.", "ميعاد عادي."],
+["صحاب", "مبروك النجاح! فرحتلك أوي.", "مبروك لوحدها مش نصب."],
+["بنك", "تم إيداع المرتب في الحساب.", "إشعار من غير طلب."],
+["محفظة", "لحمايتك، متشاركش الرقم السري مع أي حد.", "توعية مش طلب."],
+["تسوق", "الفاتورة مرفقة، شكرًا لتعاملك معنا.", "تأكيد بعد الشراء."],
+["صحة", "فاضل جرعة التطعيم التانية الأسبوع الجاي.", "تذكير من غير طلب."],
+["صحة", "العيادة إجازة بكرة، ميعادك اتنقل للأربعاء.", "تغيير ميعاد."],
+["خدمات", "فاتورة الكهربا بتاعة الشهر صدرت.", "إشعار من غير لينك أو تهديد."],
+["مواصلات", "القطر هيتأخر نص ساعة.", "معلومة بس."],
+["مواصلات", "أنا في الميكروباص، ربع ساعة وأوصل.", "رسالة يومية."],
+["أنشطة", "التدريب على المسابقة بعد الحصة السابعة.", "ميعاد عادي."],
+["أنشطة", "الرحلة اتأكدت، المشرف هيشرح التفاصيل في الفصل.", "التفاصيل وش لوش."],
+["سوشيال", "صاحبك علق على صورتك.", "إشعار عادي."]
+];
 
+/* ===== اللعبة ===== */
+function shuffle(a){ for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+let used = {s:[], h:[]}, best = 0;
+try { used = JSON.parse(localStorage.getItem('used')) || used; best = +localStorage.getItem('best') || 0; } catch(e){}
+// بنسحب رسايل متعرضتش قبل كده، ولما يخلصوا نبدأ من الأول
+function draw(list, key, n){
+  let left = list.map((_,i)=>i).filter(i => !used[key].includes(i));
+  if (left.length < n) { used[key] = []; left = list.map((_,i)=>i); }
+  const ids = shuffle(left).slice(0,n); used[key].push(...ids);
+  return ids.map(i => ({cat:list[i][0], text:list[i][1], why:list[i][2], scam:key==='s'}));
+}
+let deck = [], n = 0, score = 0, streak = 0;
+function start(){
+  deck = shuffle([...draw(scams,'s',5), ...draw(safe,'h',5)]);
+  try { localStorage.setItem('used', JSON.stringify(used)); } catch(e){}
+  n = score = streak = 0;
+  $('start').hidden = $('end').hidden = true; $('round').hidden = false;
+  $('dots').textContent = ''; deck.forEach(() => add($('dots'),'i',''));
+  show();
+}
+function hud(){
+  $('count').textContent = 'رسالة ' + (n+1) + ' من ' + deck.length;
+  $('pts').textContent = 'النقط: ' + score;
+  $('streak').textContent = streak > 1 ? '🔥 ' + streak + ' ورا بعض' : '';
+}
 function show(){
-  $('count').textContent = 'رسالة ' + (i+1) + ' من ' + questions.length;
-  $('q').textContent = questions[i][0];
-  $('why').textContent = '';
-  $('answers').hidden = false;
-  $('next').hidden = true;
+  hud();
+  $('dots').children[n].className = 'now';
+  $('cat').textContent = deck[n].cat; $('q').textContent = deck[n].text;
+  replay($('q'),'slide');
+  $('why').textContent = ''; $('answers').hidden = false; $('next').hidden = true;
 }
-function answer(isScam){
-  const right = isScam === questions[i][1];
-  if (right) score++;
-  $('why').textContent = '';
-  line($('why'),'p', right ? 'صح!' : 'غلط', right ? 'good' : 'bad');
-  line($('why'),'p', questions[i][2]);
+function answer(scam){
+  const q = deck[n], ok = scam === q.scam;
+  if (ok) { score++; streak++; burst(70); } else { streak = 0; replay($('game'),'shake'); }
+  hud();
+  $('dots').children[n].className = ok ? 'ok' : 'no';
+  add($('why'),'h3', ok ? ['برافو! 🎉','صح كده! 👏','عين صقر! 🦅','ممتاز! ✨'][n%4] : 'المرة دي فلتت منك', 'pop ' + (ok?'good':'bad'));
+  add($('why'),'p', (q.scam ? 'دي نصب. ' : 'دي حقيقية. ') + q.why, 'slide');
   $('answers').hidden = true;
-  $('next').textContent = i === questions.length-1 ? 'شوف النتيجة' : 'التالي';
-  $('next').hidden = false;
+  $('next').textContent = n === deck.length-1 ? 'شوف النتيجة' : 'التالي';
+  $('next').hidden = false; $('next').focus();
 }
+function finish(){
+  $('round').hidden = true; $('end').hidden = false; replay($('end'),'pop');
+  const stars = score >= 9 ? 3 : score >= 7 ? 2 : score >= 5 ? 1 : 0;
+  [...$('stars').children].forEach((s,i) => { s.className = i < stars ? 'lit' : ''; s.style.animationDelay = (.6+i*.3)+'s'; });
+  $('title').textContent = ['محتاج تتدرب كمان','بداية كويسة','شاطر جدًا','حصن منيع! 🏆'][stars];
+  $('advice').textContent = stars === 3 ? 'ساعد حد من أهلك يبقى زيك.' : 'ركز على: مين اللي باعت، وطالب منك إيه، وليه مستعجلك.';
+  best = Math.max(best, score); $('best').textContent = 'أعلى نتيجة ليك: ' + best + ' من 10';
+  try { localStorage.setItem('best', best); } catch(e){}
+  $('arc').style.strokeDashoffset = 440;
+  setTimeout(() => $('arc').style.strokeDashoffset = 440 * (1 - score/10), 80);
+  $('final').textContent = score + ' / 10';
+  if (score >= 7) { burst(160); setTimeout(() => burst(120), 500); }
+}
+$('begin').onclick = $('again').onclick = start;
 $('yes').onclick = () => answer(true);
 $('no').onclick = () => answer(false);
-$('next').onclick = () => {
-  if (i >= questions.length) { i = 0; score = 0; show(); return; }
-  i++;
-  if (i < questions.length) { show(); return; }
-  $('count').textContent = 'النتيجة';
-  $('q').textContent = 'جبت ' + score + ' من ' + questions.length;
-  $('why').textContent = 'متبعتش كود ولا فلوس قبل ما تتأكد.';
-  $('next').textContent = 'العب تاني';
-};
+$('next').onclick = () => { if (++n < deck.length) show(); else finish(); };
 
-/* ===== التبديل بين الجزئين ===== */
-function tab(playing){
-  $('check').hidden = playing; $('play').hidden = !playing;
-  $('tabPlay').classList.toggle('on', playing);
-  $('tabCheck').classList.toggle('on', !playing);
+/* ===== قصاقيص الاحتفال ===== */
+const cv = $('fx'), cx = cv.getContext('2d');
+let bits = [], running = false;
+function burst(count){
+  if (calm) return;
+  cv.width = innerWidth; cv.height = innerHeight;
+  const colors = ['#b08d49','#134e43','#e9d8ad','#d9644a','#4aa58c'];
+  for (let k=0;k<count;k++) bits.push({x:cv.width/2, y:cv.height*.6, vx:(Math.random()-.5)*13, vy:-Math.random()*13-4, s:Math.random()*7+4, c:colors[k%5], r:Math.random()*6});
+  if (!running) { running = true; requestAnimationFrame(tick); }
 }
-$('tabCheck').onclick = () => tab(false);
-$('tabPlay').onclick = () => tab(true);
-show();
+function tick(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  bits.forEach(b => { b.x+=b.vx; b.y+=b.vy; b.vy+=.35; b.r+=.2;
+    cx.save(); cx.translate(b.x,b.y); cx.rotate(b.r); cx.fillStyle=b.c; cx.fillRect(-b.s/2,-b.s/4,b.s,b.s/2); cx.restore(); });
+  bits = bits.filter(b => b.y < cv.height+20);
+  if (bits.length) requestAnimationFrame(tick); else running = false;
+}
 </script>
 </html>
